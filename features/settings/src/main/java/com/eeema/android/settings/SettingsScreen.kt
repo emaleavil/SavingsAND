@@ -15,23 +15,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import androidx.navigation3.runtime.NavBackStack
-import androidx.navigation3.runtime.NavKey
-import androidx.navigation3.runtime.rememberNavBackStack
-import com.eeema.android.components.navigation.goBack
 import com.eeema.android.theme.SavingsTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
-    backStack: NavBackStack<NavKey>,
+    onClose: () -> Unit,
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { },
                 navigationIcon = {
-                    IconButton(onClick = { backStack.goBack() }) {
+                    IconButton(onClick = onClose) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Close",
@@ -56,8 +52,6 @@ fun SettingsScreen(
 @Composable
 private fun Preview() {
     SavingsTheme {
-        SettingsScreen(
-            backStack = rememberNavBackStack(),
-        )
+        SettingsScreen(onClose = {})
     }
 }

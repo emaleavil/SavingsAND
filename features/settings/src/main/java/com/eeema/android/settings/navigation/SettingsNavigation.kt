@@ -7,15 +7,15 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.navigation3.runtime.EntryProviderScope
-import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.metadata
 import androidx.navigation3.ui.NavDisplay
+import com.eeema.android.components.navigation.Navigator
 import com.eeema.android.settings.SettingsScreen
 import com.eeema.android.settings.api.Settings
 import kotlinx.serialization.modules.PolymorphicModuleBuilder
 
-fun EntryProviderScope<NavKey>.settingsEntries(backStack: NavBackStack<NavKey>) {
+fun EntryProviderScope<NavKey>.settingsEntries(navigator: Navigator) {
     entry<Settings>(
         metadata = metadata {
             put(NavDisplay.TransitionKey) {
@@ -39,7 +39,7 @@ fun EntryProviderScope<NavKey>.settingsEntries(backStack: NavBackStack<NavKey>) 
                     )
             }
         },
-    ) { SettingsScreen(backStack = backStack) }
+    ) { SettingsScreen(onClose = navigator::goBack) }
 }
 
 fun PolymorphicModuleBuilder<NavKey>.addSettingsSubclasses() = with(this) {

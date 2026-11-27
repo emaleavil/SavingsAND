@@ -7,15 +7,17 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.navigation3.runtime.EntryProviderScope
-import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.metadata
 import androidx.navigation3.ui.NavDisplay
+import com.eeema.android.add.api.Add
+import com.eeema.android.components.navigation.Navigator
 import com.eeema.android.home.HomeScreen
 import com.eeema.android.home.api.Home
+import com.eeema.android.settings.api.Settings
 import kotlinx.serialization.modules.PolymorphicModuleBuilder
 
-fun EntryProviderScope<NavKey>.homeEntries(backStack: NavBackStack<NavKey>) {
+fun EntryProviderScope<NavKey>.homeEntries(navigator: Navigator) {
     entry<Home>(
         metadata = metadata {
             put(NavDisplay.TransitionKey) {
@@ -39,7 +41,12 @@ fun EntryProviderScope<NavKey>.homeEntries(backStack: NavBackStack<NavKey>) {
                     )
             }
         },
-    ) { HomeScreen(backStack = backStack) }
+    ) {
+        HomeScreen(
+            onOpenSettings = { navigator.navigate(Settings) },
+            onAddTransaction = { navigator.navigate(Add) },
+        )
+    }
 }
 
 fun PolymorphicModuleBuilder<NavKey>.addHomeSubclasses() = with(this) {

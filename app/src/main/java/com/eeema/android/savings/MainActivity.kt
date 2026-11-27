@@ -38,14 +38,15 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                     },
-                    addEntries = { scope, backStack ->
+                    addEntries = { scope, navigator ->
                         with(scope) {
-                            addEntries(backStack)
-                            homeEntries(backStack)
-                            loginEntries(backStack)
-                            settingsEntries(backStack)
+                            addEntries(navigator)
+                            homeEntries(navigator)
+                            loginEntries(navigator)
+                            settingsEntries(navigator)
                         }
                     },
+                    onExit = { finish() },
                 )
             }
         }

@@ -29,12 +29,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation3.runtime.NavBackStack
-import androidx.navigation3.runtime.NavKey
-import androidx.navigation3.runtime.rememberNavBackStack
-import com.eeema.android.add.api.Add
-import com.eeema.android.components.navigation.navigate
-import com.eeema.android.settings.api.Settings
 import com.eeema.android.theme.SavingsTheme
 import org.koin.androidx.compose.koinViewModel
 
@@ -45,13 +39,15 @@ enum class Tab {
 
 @Composable
 fun HomeScreen(
-    backStack: NavBackStack<NavKey>,
+    onOpenSettings: () -> Unit,
+    onAddTransaction: () -> Unit,
 ) {
     val viewModel = koinViewModel<HomeViewModel>()
     HomeContent(
         state = viewModel.state.collectAsStateWithLifecycle().value,
         onEvent = viewModel::onEvent,
-        backStack = backStack,
+        onOpenSettings = onOpenSettings,
+        onAddTransaction = onAddTransaction,
     )
 }
 
@@ -59,17 +55,18 @@ fun HomeScreen(
 private fun HomeContent(
     state: HomeUiState,
     onEvent: (HomeUiEvent) -> Unit,
-    backStack: NavBackStack<NavKey>,
+    onOpenSettings: () -> Unit,
+    onAddTransaction: () -> Unit,
 ) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
-        topBar = { HomeTopBar(onTopBarClicked = { backStack.navigate(Settings) }) },
+        topBar = { HomeTopBar(onTopBarClicked = onOpenSettings) },
         bottomBar = { HomeBottomBar(state.currentTab) { onEvent(HomeUiEvent.OnTabChanged(tab = it)) } },
         floatingActionButton = {
             FloatingActionButton(
                 onClick = {
                     if (state.isLoading) return@FloatingActionButton
-                    backStack.navigate(to = Add)
+                    onAddTransaction()
                 },
                 containerColor = MaterialTheme.colorScheme.tertiary,
                 contentColor = MaterialTheme.colorScheme.onTertiary,
@@ -197,7 +194,8 @@ private fun Preview() {
                 ),
             ),
             onEvent = {},
-            backStack = rememberNavBackStack(),
+            onOpenSettings = {},
+            onAddTransaction = {},
         )
     }
 }

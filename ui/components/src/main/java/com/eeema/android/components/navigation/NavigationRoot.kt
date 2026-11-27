@@ -4,10 +4,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.EntryProviderScope
-import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
 
@@ -15,38 +13,23 @@ import androidx.savedstate.serialization.SavedStateConfiguration
 fun NavigationRoot(
     startRoute: NavKey,
     config: SavedStateConfiguration,
-    addEntries: (EntryProviderScope<NavKey>, NavBackStack<NavKey>) -> Unit,
+    addEntries: (EntryProviderScope<NavKey>, Navigator) -> Unit,
+    onExit: () -> Unit = {},
 ) {
-    val backStack = rememberNavBackStack(
-        configuration = config,
-        elements = arrayOf(startRoute),
-    )
+    val navigator = rememberNavigator(startRoute, config)
 
     NavDisplay(
-        backStack = backStack,
+        backStack = navigator.backStack,
         modifier = Modifier.fillMaxSize(),
-        onBack = { backStack.removeLastOrNull() },
+        onBack = {
+            if (navigator.canGoBack) {
+                navigator.goBack()
+            } else {
+                onExit()
+            }
+        },
         entryProvider = entryProvider {
-            addEntries(this, backStack)
+            addEntries(this, navigator)
         },
     )
-}
-
-fun NavBackStack<NavKey>.goBack() {
-    removeLastOrNull()
-}
-
-fun NavBackStack<NavKey>.navigate(to: NavKey, clear: ClearBackStack = ClearBackStack.NONE) {
-    when (clear) {
-        ClearBackStack.ALL -> clear()
-        ClearBackStack.PREVIOUS -> removeLastOrNull()
-        ClearBackStack.NONE -> {}
-    }
-    add(to)
-}
-
-enum class ClearBackStack {
-    ALL,
-    PREVIOUS,
-    NONE,
 }

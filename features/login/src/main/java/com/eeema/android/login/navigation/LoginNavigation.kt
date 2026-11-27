@@ -7,19 +7,25 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.navigation3.runtime.EntryProviderScope
-import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.metadata
 import androidx.navigation3.ui.NavDisplay
+import com.eeema.android.components.navigation.Navigator
+import com.eeema.android.home.api.Home
 import com.eeema.android.login.LoginScreen
 import com.eeema.android.login.LoginType
 import com.eeema.android.login.api.SignIn
 import com.eeema.android.login.api.SignUp
 import kotlinx.serialization.modules.PolymorphicModuleBuilder
 
-fun EntryProviderScope<NavKey>.loginEntries(backStack: NavBackStack<NavKey>) {
+fun EntryProviderScope<NavKey>.loginEntries(navigator: Navigator) {
     entry<SignIn> {
-        LoginScreen(type = LoginType.SignIn, backStack)
+        LoginScreen(
+            type = LoginType.SignIn,
+            onSignUp = { navigator.navigate(SignUp) },
+            onBack = navigator::goBack,
+            onAuthenticated = { navigator.replaceRoot(Home) },
+        )
     }
     entry<SignUp>(
         metadata = metadata {
@@ -44,7 +50,14 @@ fun EntryProviderScope<NavKey>.loginEntries(backStack: NavBackStack<NavKey>) {
                     )
             }
         },
-    ) { LoginScreen(type = LoginType.SignUp, backStack = backStack) }
+    ) {
+        LoginScreen(
+            type = LoginType.SignUp,
+            onSignUp = {},
+            onBack = navigator::goBack,
+            onAuthenticated = { navigator.replaceRoot(Home) },
+        )
+    }
 }
 
 fun PolymorphicModuleBuilder<NavKey>.addLoginSubclasses() = with(this) {
