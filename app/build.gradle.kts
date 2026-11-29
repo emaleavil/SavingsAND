@@ -16,6 +16,11 @@ plugins {
             .get()
             .pluginId,
     )
+    id(
+        libs.plugins.custom.firebase.crashlytics
+            .get()
+            .pluginId,
+    )
 }
 
 android {

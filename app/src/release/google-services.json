@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "977706829770",
+    "project_id": "savings-release",
+    "storage_bucket": "savings-release.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:977706829770:android:fb5d84e39fc366a601b133",
+        "android_client_info": {
+          "package_name": "com.eeema.android.savings"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBGJvOQGAIh5ftmrsmd3xTFXMSxFMdffTE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:977706829770:android:7b1892c59457cccf01b133",
+        "android_client_info": {
+          "package_name": "org.eeema.multiplatform.savings"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBGJvOQGAIh5ftmrsmd3xTFXMSxFMdffTE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -32,6 +32,8 @@ dependencies {
     compileOnly(libs.kotlin.gradlePlugin)
     compileOnly(libs.spotless.gradlePlugin)
     compileOnly(libs.detekt.gradlePlugin)
+    compileOnly(libs.google.services.gradlePlugin)
+    compileOnly(libs.crashlytics.gradlePlugin)
     lintChecks(libs.androidx.lint.gradle)
 }
 
@@ -56,6 +58,10 @@ gradlePlugin {
         register("androidLint") {
             id = libs.plugins.custom.android.lint.get().pluginId
             implementationClass = "com.eeema.android.buildlogic.AndroidLintConventionPlugin"
+        }
+        register("firebaseCrashlytics") {
+            id = libs.plugins.custom.firebase.crashlytics.get().pluginId
+            implementationClass = "com.eeema.android.buildlogic.FirebaseCrashlyticsConventionPlugin"
         }
     }
 }

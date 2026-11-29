@@ -1,0 +1,115 @@
+{
+  "project_info": {
+    "project_number": "475813236598",
+    "firebase_url": "https://savings-307cd-default-rtdb.firebaseio.com",
+    "project_id": "savings-307cd",
+    "storage_bucket": "savings-307cd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:475813236598:android:6903cf5f6350c249363457",
+        "android_client_info": {
+          "package_name": "com.eeema.android.savings"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "475813236598-39933tki5avrjtvt39rtgt7ajhv70evf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.eeema.android.savings",
+            "certificate_hash": "8f2092a40a6eac602a3c2de0067849e38993e470"
+          }
+        },
+        {
+          "client_id": "475813236598-mv3ruo28p30roo3gah9ib9sd99v8vahm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.eeema.android.savings",
+            "certificate_hash": "f917a6caae6058ae11c0e463cb1eb86b30580e00"
+          }
+        },
+        {
+          "client_id": "475813236598-ssc22kvcg4ngeord5rekhdsnnl2asjf0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDFCrsS0sOMYY7D_zIKefXZRGVCeRaDqq8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "475813236598-ssc22kvcg4ngeord5rekhdsnnl2asjf0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "475813236598-aoaojqrnrsoqsk5gfqnhef05cd7gegr3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "org.eeema.multiplatform.savings.Savings.dev"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:475813236598:android:0512ac6551550d32363457",
+        "android_client_info": {
+          "package_name": "org.eeema.multiplatform.savings.debug"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "475813236598-6fherd3r4j4voa6de0v964d7inmpq5m7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "org.eeema.multiplatform.savings.debug",
+            "certificate_hash": "86e8a05523845b300ec5e3358a4e235e46fcf610"
+          }
+        },
+        {
+          "client_id": "475813236598-hpl1sob50kraaag8vqk9hclmnemhdhov.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "org.eeema.multiplatform.savings.debug",
+            "certificate_hash": "97cdb6dbc881db5fee6d087e0088353452db1b81"
+          }
+        },
+        {
+          "client_id": "475813236598-ssc22kvcg4ngeord5rekhdsnnl2asjf0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDFCrsS0sOMYY7D_zIKefXZRGVCeRaDqq8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "475813236598-ssc22kvcg4ngeord5rekhdsnnl2asjf0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "475813236598-aoaojqrnrsoqsk5gfqnhef05cd7gegr3.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "org.eeema.multiplatform.savings.Savings.dev"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
