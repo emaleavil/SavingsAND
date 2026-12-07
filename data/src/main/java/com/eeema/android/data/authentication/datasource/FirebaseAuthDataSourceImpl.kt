@@ -21,4 +21,8 @@ internal class FirebaseAuthDataSourceImpl(
     override suspend fun signInWithEmailAndPassword(email: String, password: String) {
         firebaseAuth.signInWithEmailAndPassword(email, password).await()
     }
+
+    override suspend fun createUserWithEmailAndPassword(email: String, password: String) {
+        firebaseAuth.createUserWithEmailAndPassword(email, password).await()
+    }
 }

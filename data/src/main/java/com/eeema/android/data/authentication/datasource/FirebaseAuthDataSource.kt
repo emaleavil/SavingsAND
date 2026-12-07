@@ -8,4 +8,6 @@ internal interface FirebaseAuthDataSource {
     val currentUser: Flow<FirebaseUser?>
 
     suspend fun signInWithEmailAndPassword(email: String, password: String)
+
+    suspend fun createUserWithEmailAndPassword(email: String, password: String)
 }

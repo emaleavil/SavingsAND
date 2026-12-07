@@ -18,7 +18,7 @@ internal class FirebaseAuthRepository(
     }
 
     override suspend fun register(email: String, password: String) {
-        TODO("Not yet implemented")
+        dataSource.createUserWithEmailAndPassword(email, password)
     }
 
     override suspend fun logout() {

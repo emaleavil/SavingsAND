@@ -1,11 +1,10 @@
 package com.eeema.android.login
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.eeema.android.domain.usecases.ObserveSessionUseCase
 import com.eeema.android.domain.usecases.SignInUseCase
-import kotlinx.coroutines.delay
+import com.eeema.android.domain.usecases.SignUpUseCase
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -14,6 +13,7 @@ import kotlinx.coroutines.launch
 
 internal class LoginViewModel(
     private val signInUseCase: SignInUseCase,
+    private val signUpUseCase: SignUpUseCase,
     private val observeSession: ObserveSessionUseCase,
 ) : ViewModel() {
 
@@ -47,18 +47,14 @@ internal class LoginViewModel(
     }
 
     private fun register(email: String, password: String) {
-        Log.i("LoginViewModel", "register: $email, $password")
         viewModelScope.launch {
-            delay(2000)
-            _state.update {
-                it.copy(
-                    isLoading = false,
-                    effect = if (email == "register@email.com") {
-                        LoginUiEffect.NavigateToHome
-                    } else {
-                        LoginUiEffect.ShowError("Invalid credentials")
-                    },
-                )
+            signUpUseCase(email, password).onFailure {
+                _state.update {
+                    it.copy(
+                        isLoading = false,
+                        effect = LoginUiEffect.ShowError("Something went wrong. Please try again."),
+                    )
+                }
             }
         }
     }
