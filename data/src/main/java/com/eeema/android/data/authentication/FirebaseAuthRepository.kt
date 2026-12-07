@@ -1,10 +1,20 @@
 package com.eeema.android.data.authentication
 
+import com.eeema.android.data.authentication.datasource.FirebaseAuthDataSource
+import com.eeema.android.domain.model.User
 import com.eeema.android.domain.repository.AuthenticationRepository
+import com.google.firebase.auth.FirebaseUser
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
-internal class FirebaseAuthRepository : AuthenticationRepository {
+internal class FirebaseAuthRepository(
+    private val dataSource: FirebaseAuthDataSource,
+) : AuthenticationRepository {
+
+    override val currentUser: Flow<User?> = dataSource.currentUser.map { it?.toDomainUser() }
+
     override suspend fun access(email: String, password: String) {
-        TODO("Not yet implemented")
+        dataSource.signInWithEmailAndPassword(email, password)
     }
 
     override suspend fun register(email: String, password: String) {
@@ -15,3 +25,5 @@ internal class FirebaseAuthRepository : AuthenticationRepository {
         TODO("Not yet implemented")
     }
 }
+
+private fun FirebaseUser.toDomainUser(): User = User(id = uid, email = email)

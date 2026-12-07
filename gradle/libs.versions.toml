@@ -16,6 +16,7 @@ nav3Core = "1.1.2"
 kotlinSerialization = "2.3.21"
 androidXLintGradle = "1.0.0-alpha03"
 koin = "3.5.6"
+coroutines = "1.10.2"
 appcompat = "1.6.1"
 material = "1.10.0"
 firebaseBom = "35.2.0"
@@ -45,6 +46,8 @@ androidx-navigation3-ui = { module = "androidx.navigation3:navigation3-ui", vers
 androidx-lint-gradle = { group = "androidx.lint", name = "lint-gradle", version.ref = "androidXLintGradle"}
 koin-core = { group = "io.insert-koin", name = "koin-core", version.ref = "koin" }
 koin-androidx-compose = { group = "io.insert-koin", name = "koin-androidx-compose", version.ref = "koin"}
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutines" }
 
 # Dependencies of the included build-logic
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle-api", version.ref = "agp" }
@@ -57,6 +60,7 @@ spotless-gradlePlugin = { group = "com.diffplug.spotless", name = "spotless-plug
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebase-auth = { group = "com.google.firebase", name = "firebase-auth" }
 firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics" }
 firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }
 

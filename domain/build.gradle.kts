@@ -24,4 +24,5 @@ kotlin {
 
 dependencies {
     implementation(libs.koin.core)
+    api(libs.kotlinx.coroutines.core)
 }
