@@ -6,6 +6,7 @@ import com.eeema.android.data.di.dataModule
 import com.eeema.android.domain.di.domainModule
 import com.eeema.android.home.di.homeModule
 import com.eeema.android.login.di.loginModule
+import com.eeema.android.savings.di.appModule
 import com.eeema.android.settings.di.settingsModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -20,7 +21,8 @@ class SavingsApplication : Application() {
             androidLogger(Level.DEBUG)
             androidContext(this@SavingsApplication)
             modules(
-                addModule +
+                appModule +
+                        addModule +
                     homeModule +
                     loginModule +
                     settingsModule +
