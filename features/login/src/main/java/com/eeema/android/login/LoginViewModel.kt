@@ -22,48 +22,30 @@ internal class LoginViewModel(
         when (event) {
             is LoginUiEvent.OnSubmit -> {
                 _state.update { it.copy(isLoading = true) }
-                when (event.type) {
-                    LoginType.SignUp -> register(event.email, event.password)
-                    LoginType.SignIn -> access(event.email, event.password)
-                }
+                submit(event.email, event.password, event.type)
             }
 
             is LoginUiEvent.OnConsumeEffect -> _state.update { it.copy(effect = null) }
         }
     }
 
-    private fun register(email: String, password: String) {
+    private fun submit(email: String, password: String, type: LoginType) {
         viewModelScope.launch {
-            signUpUseCase(email, password)
+            val result = when (type) {
+                LoginType.SignUp -> signUpUseCase(email, password)
+                LoginType.SignIn -> signInUseCase(email, password)
+            }
+            result
                 .onSuccess {
                     _state.update {
                         it.copy(isLoading = false, effect = LoginUiEffect.NavigateToHome)
                     }
                 }
-                .onFailure {
+                .onFailure { throwable ->
                     _state.update {
                         it.copy(
                             isLoading = false,
-                            effect = LoginUiEffect.ShowError("Something went wrong. Please try again."),
-                        )
-                    }
-                }
-        }
-    }
-
-    private fun access(email: String, password: String) {
-        viewModelScope.launch {
-            signInUseCase(email, password)
-                .onSuccess {
-                    _state.update {
-                        it.copy(isLoading = false, effect = LoginUiEffect.NavigateToHome)
-                    }
-                }
-                .onFailure {
-                    _state.update {
-                        it.copy(
-                            isLoading = false,
-                            effect = LoginUiEffect.ShowError("Something went wrong. Please try again."),
+                            effect = LoginUiEffect.ShowError(throwable.toLoginError()),
                         )
                     }
                 }

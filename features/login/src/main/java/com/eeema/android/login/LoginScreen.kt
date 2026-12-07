@@ -33,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -78,6 +79,7 @@ private fun LoginContent(
     val password = rememberTextFieldState()
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
     val isButtonEnabled by remember {
         derivedStateOf { email.text.isNotBlank() && password.text.isNotBlank() }
     }
@@ -174,7 +176,11 @@ private fun LoginContent(
         onEffect = {
             when (it) {
                 is LoginUiEffect.NavigateToHome -> onAuthenticated()
-                is LoginUiEffect.ShowError -> scope.launch { snackbarHostState.showSnackbar(it.message) }
+
+                is LoginUiEffect.ShowError -> scope.launch {
+                    snackbarHostState.showSnackbar(context.getString(it.error.messageRes))
+                }
+
                 else -> { /*No op*/ }
             }
         },
@@ -211,13 +217,19 @@ internal class PreviewProvider : PreviewParameterProvider<LoginScreenPreviewData
             LoginScreenPreviewData(LoginType.SignIn, LoginUiState(isLoading = true)),
             LoginScreenPreviewData(
                 LoginType.SignIn,
-                LoginUiState(isLoading = false, effect = LoginUiEffect.ShowError("Error message")),
+                LoginUiState(
+                    isLoading = false,
+                    effect = LoginUiEffect.ShowError(LoginError.InvalidCredentials)
+                ),
             ),
             LoginScreenPreviewData(LoginType.SignUp, LoginUiState(isLoading = false)),
             LoginScreenPreviewData(LoginType.SignUp, LoginUiState(isLoading = true)),
             LoginScreenPreviewData(
                 LoginType.SignUp,
-                LoginUiState(isLoading = false, effect = LoginUiEffect.ShowError("Error message")),
+                LoginUiState(
+                    isLoading = false,
+                    effect = LoginUiEffect.ShowError(LoginError.InvalidCredentials)
+                ),
             ),
         )
 }

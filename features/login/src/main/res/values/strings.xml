@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_error_invalid_email">Please enter a valid email address.</string>
+    <string name="login_error_invalid_credentials">Incorrect email or password.</string>
+    <string name="login_error_user_disabled">This account has been disabled.</string>
+    <string name="login_error_email_already_in_use">An account with this email already exists. Try signing in.</string>
+    <string name="login_error_weak_password">Your password is too weak. Please choose a stronger one.</string>
+    <string name="login_error_too_many_requests">Too many attempts. Please try again later.</string>
+    <string name="login_error_operation_not_allowed">Email authentication is currently unavailable. Please try again later.</string>
+    <string name="login_error_network">No internet connection. Check your connection and try again.</string>
+    <string name="login_error_unknown">Something went wrong. Please try again.</string>
+</resources>
