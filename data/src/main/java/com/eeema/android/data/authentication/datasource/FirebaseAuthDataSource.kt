@@ -10,4 +10,6 @@ internal interface FirebaseAuthDataSource {
     suspend fun signInWithEmailAndPassword(email: String, password: String)
 
     suspend fun createUserWithEmailAndPassword(email: String, password: String)
+
+    suspend fun signOut()
 }

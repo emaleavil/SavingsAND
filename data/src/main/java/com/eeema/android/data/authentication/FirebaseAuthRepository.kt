@@ -23,7 +23,7 @@ internal class FirebaseAuthRepository(
     }
 
     override suspend fun logout() {
-        TODO("Not yet implemented")
+        dataSource.signOut()
     }
 
     private suspend fun runAuth(block: suspend () -> Unit) {
