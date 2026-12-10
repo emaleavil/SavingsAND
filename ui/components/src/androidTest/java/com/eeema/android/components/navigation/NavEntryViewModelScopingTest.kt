@@ -40,23 +40,21 @@ class NavEntryViewModelScopingTest {
 
             NavDisplay(
                 backStack = backStack,
-                entryDecorators =
-                    listOf(
-                        rememberSaveableStateHolderNavEntryDecorator(),
-                        rememberViewModelStoreNavEntryDecorator(),
-                    ),
+                entryDecorators = listOf(
+                    rememberSaveableStateHolderNavEntryDecorator(),
+                    rememberViewModelStoreNavEntryDecorator(),
+                ),
                 onBack = { backStack.removeLastOrNull() },
-                entryProvider =
-                    entryProvider {
-                        entry<Root> { }
-                        entry<Detail> {
-                            val viewModel = viewModel<ScopedViewModel>()
-                            DisposableEffect(viewModel) {
-                                created.add(viewModel)
-                                onDispose { }
-                            }
+                entryProvider = entryProvider {
+                    entry<Root> { }
+                    entry<Detail> {
+                        val viewModel = viewModel<ScopedViewModel>()
+                        DisposableEffect(viewModel) {
+                            created.add(viewModel)
+                            onDispose { }
                         }
-                    },
+                    }
+                },
             )
         }
 

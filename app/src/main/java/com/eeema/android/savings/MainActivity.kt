@@ -15,9 +15,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import androidx.savedstate.serialization.SavedStateConfiguration
@@ -30,6 +32,7 @@ import com.eeema.android.home.navigation.homeEntries
 import com.eeema.android.login.api.SignIn
 import com.eeema.android.login.navigation.addLoginSubclasses
 import com.eeema.android.login.navigation.loginEntries
+import com.eeema.android.savings.session.SessionScopesViewModel
 import com.eeema.android.savings.startup.StartupState
 import com.eeema.android.savings.startup.StartupViewModel
 import com.eeema.android.settings.navigation.addSettingsSubclasses
@@ -42,6 +45,7 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 class MainActivity : ComponentActivity() {
 
     private val startupViewModel: StartupViewModel by viewModel()
+    private val sessionScopes: SessionScopesViewModel by viewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
@@ -86,16 +90,41 @@ class MainActivity : ComponentActivity() {
             },
             label = "sessionTransition",
         ) { target ->
-            when (target) {
-                StartupState.Authenticated -> SavingsNavHost(startRoute = Home)
-                StartupState.Unauthenticated -> SavingsNavHost(startRoute = SignIn)
-                StartupState.Loading -> Unit
+            val sessionOwner = sessionScopes.ownerFor(target)
+            if (sessionOwner != null) {
+                ClearSessionStoreOnDispose(
+                    viewModelStoreOwner = sessionOwner,
+                    sessionState = target,
+                )
+                SavingsNavHost(
+                    startRoute = target.toStartRoute(),
+                    viewModelStoreOwner = sessionOwner,
+                )
             }
         }
     }
 
     @Composable
-    private fun SavingsNavHost(startRoute: NavKey) {
+    private fun ClearSessionStoreOnDispose(
+        viewModelStoreOwner: ViewModelStoreOwner,
+        sessionState: StartupState,
+    ) {
+        DisposableEffect(viewModelStoreOwner) {
+            onDispose {
+                // The session is over once the app has moved on from it. Rotation keeps the same
+                // state, so the store and its ViewModels survive a configuration change.
+                if (startupViewModel.state.value != sessionState) {
+                    viewModelStoreOwner.viewModelStore.clear()
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun SavingsNavHost(
+        startRoute: NavKey,
+        viewModelStoreOwner: ViewModelStoreOwner,
+    ) {
         NavigationRoot(
             startRoute = startRoute,
             config = SavedStateConfiguration {
@@ -108,6 +137,7 @@ class MainActivity : ComponentActivity() {
                     }
                 }
             },
+            viewModelStoreOwner = viewModelStoreOwner,
             addEntries = { scope, navigator ->
                 with(scope) {
                     addEntries(navigator)
@@ -119,4 +149,13 @@ class MainActivity : ComponentActivity() {
             onExit = { finish() },
         )
     }
+}
+
+private fun StartupState.toStartRoute(): NavKey = when (this) {
+    StartupState.Authenticated -> Home
+
+    StartupState.Unauthenticated -> SignIn
+
+    // Loading never composes a navigation graph; see SessionScopesViewModel.ownerFor.
+    StartupState.Loading -> error("Loading has no navigation graph")
 }

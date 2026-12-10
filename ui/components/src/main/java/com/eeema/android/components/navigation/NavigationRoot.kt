@@ -3,6 +3,7 @@ package com.eeema.android.components.navigation
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
@@ -15,6 +16,7 @@ import androidx.savedstate.serialization.SavedStateConfiguration
 fun NavigationRoot(
     startRoute: NavKey,
     config: SavedStateConfiguration,
+    viewModelStoreOwner: ViewModelStoreOwner,
     addEntries: (EntryProviderScope<NavKey>, Navigator) -> Unit,
     onExit: () -> Unit = {},
 ) {
@@ -23,11 +25,12 @@ fun NavigationRoot(
     NavDisplay(
         backStack = navigator.backStack,
         modifier = Modifier.fillMaxSize(),
-        entryDecorators =
-            listOf(
-                rememberSaveableStateHolderNavEntryDecorator(),
-                rememberViewModelStoreNavEntryDecorator(),
+        entryDecorators = listOf(
+            rememberSaveableStateHolderNavEntryDecorator(),
+            rememberViewModelStoreNavEntryDecorator(
+                viewModelStoreOwner = viewModelStoreOwner,
             ),
+        ),
         onBack = {
             if (navigator.canGoBack) {
                 navigator.goBack()
