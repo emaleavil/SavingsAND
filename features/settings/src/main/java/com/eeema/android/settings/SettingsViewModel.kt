@@ -22,9 +22,7 @@ internal class SettingsViewModel(
         viewModelScope.launch {
             logoutUseCase()
                 .onSuccess {
-                    _state.update {
-                        it.copy(isLoading = false, effect = SettingsUiEffect.NavigateToSignIn)
-                    }
+                    _state.update { it.copy(isLoading = false) }
                 }
                 .onFailure {
                     _state.update {

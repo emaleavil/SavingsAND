@@ -36,7 +36,6 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun SettingsScreen(
     onClose: () -> Unit,
-    onLoggedOut: () -> Unit,
 ) {
     val viewModel = koinViewModel<SettingsViewModel>()
     SettingsContent(
@@ -44,7 +43,6 @@ fun SettingsScreen(
         onClose = onClose,
         onLogout = viewModel::onLogout,
         onConsumeEffect = viewModel::onConsumeEffect,
-        onLoggedOut = onLoggedOut,
     )
 }
 
@@ -56,7 +54,6 @@ private fun SettingsContent(
     onClose: () -> Unit,
     onLogout: () -> Unit,
     onConsumeEffect: () -> Unit,
-    onLoggedOut: () -> Unit,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -107,13 +104,11 @@ private fun SettingsContent(
         state.effect,
         onEffect = {
             when (it) {
-                is SettingsUiEffect.NavigateToSignIn -> onLoggedOut()
-
                 is SettingsUiEffect.ShowError -> scope.launch {
                     snackbarHostState.showSnackbar(context.getString(it.messageRes))
                 }
 
-                else -> Unit
+                null -> Unit
             }
         },
         onConsumeEffect = onConsumeEffect,
@@ -129,7 +124,6 @@ private fun Preview() {
             onClose = {},
             onLogout = {},
             onConsumeEffect = {},
-            onLoggedOut = {},
         )
     }
 }

@@ -4,8 +4,19 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
@@ -42,11 +53,43 @@ class MainActivity : ComponentActivity() {
         setContent {
             SavingsTheme {
                 val state by startupViewModel.state.collectAsStateWithLifecycle()
-                when (state) {
-                    StartupState.Loading -> Unit
-                    StartupState.Authenticated -> SavingsNavHost(startRoute = Home)
-                    StartupState.Unauthenticated -> SavingsNavHost(startRoute = SignIn)
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background,
+                ) {
+                    when (state) {
+                        StartupState.Loading -> Unit
+                        else -> SessionContent(state)
+                    }
                 }
+            }
+        }
+    }
+
+    @Composable
+    private fun SessionContent(state: StartupState) {
+        AnimatedContent(
+            targetState = state,
+            modifier = Modifier.fillMaxSize(),
+            transitionSpec = {
+                val loggingOut = initialState == StartupState.Authenticated &&
+                        targetState == StartupState.Unauthenticated
+
+                val enter = slideInHorizontally(
+                    animationSpec = tween(durationMillis = 1000, easing = FastOutSlowInEasing),
+                    initialOffsetX = { fullWidth ->
+                        if (loggingOut) -fullWidth else fullWidth
+                    },
+                ) + fadeIn(tween(durationMillis = 1000))
+
+                enter togetherWith fadeOut(tween(durationMillis = 500))
+            },
+            label = "sessionTransition",
+        ) { target ->
+            when (target) {
+                StartupState.Authenticated -> SavingsNavHost(startRoute = Home)
+                StartupState.Unauthenticated -> SavingsNavHost(startRoute = SignIn)
+                StartupState.Loading -> Unit
             }
         }
     }

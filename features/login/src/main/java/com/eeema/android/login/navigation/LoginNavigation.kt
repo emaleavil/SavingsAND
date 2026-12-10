@@ -11,20 +11,11 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.metadata
 import androidx.navigation3.ui.NavDisplay
 import com.eeema.android.components.navigation.Navigator
-import com.eeema.android.home.api.Home
 import com.eeema.android.login.LoginScreen
 import com.eeema.android.login.LoginType
 import com.eeema.android.login.api.SignIn
 import com.eeema.android.login.api.SignUp
 import kotlinx.serialization.modules.PolymorphicModuleBuilder
-
-/**
- * Single place where a successful sign-in/sign-up is translated into a back stack policy.
- * If Firebase auth introduces a pending destination, the redirect logic belongs here.
- */
-internal fun Navigator.onAuthenticated() {
-    replaceRoot(Home)
-}
 
 fun EntryProviderScope<NavKey>.loginEntries(navigator: Navigator) {
     entry<SignIn> {
@@ -32,7 +23,6 @@ fun EntryProviderScope<NavKey>.loginEntries(navigator: Navigator) {
             type = LoginType.SignIn,
             onSignUp = { navigator.navigate(SignUp) },
             onBack = navigator::goBack,
-            onAuthenticated = { navigator.onAuthenticated() },
         )
     }
     entry<SignUp>(
@@ -63,7 +53,6 @@ fun EntryProviderScope<NavKey>.loginEntries(navigator: Navigator) {
             type = LoginType.SignUp,
             onSignUp = {},
             onBack = navigator::goBack,
-            onAuthenticated = { navigator.onAuthenticated() },
         )
     }
 }

@@ -11,7 +11,6 @@ import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.metadata
 import androidx.navigation3.ui.NavDisplay
 import com.eeema.android.components.navigation.Navigator
-import com.eeema.android.login.api.SignIn
 import com.eeema.android.settings.SettingsScreen
 import com.eeema.android.settings.api.Settings
 import kotlinx.serialization.modules.PolymorphicModuleBuilder
@@ -43,7 +42,6 @@ fun EntryProviderScope<NavKey>.settingsEntries(navigator: Navigator) {
     ) {
         SettingsScreen(
             onClose = navigator::goBack,
-            onLoggedOut = { navigator.replaceRoot(SignIn) },
         )
     }
 }

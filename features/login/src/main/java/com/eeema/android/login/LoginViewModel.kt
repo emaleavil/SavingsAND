@@ -37,9 +37,7 @@ internal class LoginViewModel(
             }
             result
                 .onSuccess {
-                    _state.update {
-                        it.copy(isLoading = false, effect = LoginUiEffect.NavigateToHome)
-                    }
+                    _state.update { it.copy(isLoading = false) }
                 }
                 .onFailure { throwable ->
                     _state.update {

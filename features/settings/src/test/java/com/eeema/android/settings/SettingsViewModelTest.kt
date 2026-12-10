@@ -42,14 +42,14 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun `logs out and navigates to sign in`() = runTest(dispatcher) {
+    fun `logs out and stops loading`() = runTest(dispatcher) {
         val viewModel = SettingsViewModel(LogoutUseCase(FakeAuthenticationRepository()))
 
         viewModel.onLogout()
         advanceUntilIdle()
 
-        assertEquals(SettingsUiEffect.NavigateToSignIn, viewModel.state.value.effect)
         assertFalse(viewModel.state.value.isLoading)
+        assertEquals(null, viewModel.state.value.effect)
     }
 
     @Test
@@ -66,7 +66,7 @@ class SettingsViewModelTest {
         assertTrue(effect is SettingsUiEffect.ShowError)
         assertEquals(
             R.string.settings_logout_error,
-            (effect as SettingsUiEffect.ShowError).messageRes
+            (effect as SettingsUiEffect.ShowError).messageRes,
         )
         assertFalse(viewModel.state.value.isLoading)
     }
@@ -84,8 +84,11 @@ class SettingsViewModelTest {
     }
 
     @Test
-    fun `clears the effect once consumed`() = runTest(dispatcher) {
-        val viewModel = SettingsViewModel(LogoutUseCase(FakeAuthenticationRepository()))
+    fun `clears the error effect once consumed`() = runTest(dispatcher) {
+        val repository = FakeAuthenticationRepository(
+            logoutResult = Result.failure(IllegalStateException("boom")),
+        )
+        val viewModel = SettingsViewModel(LogoutUseCase(repository))
 
         viewModel.onLogout()
         advanceUntilIdle()
