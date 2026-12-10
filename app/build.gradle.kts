@@ -63,10 +63,6 @@ android {
         abortOnError = true
         warningsAsErrors = false
 
-        htmlReport = true
-        xmlReport = true
-        sarifReport = true
-
         checkGeneratedSources = false
         checkDependencies = false
     }
