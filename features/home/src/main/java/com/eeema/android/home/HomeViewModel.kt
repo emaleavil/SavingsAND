@@ -2,6 +2,8 @@ package com.eeema.android.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.eeema.android.domain.model.MoneyAmount
+import com.eeema.android.domain.model.TransactionDate
 import com.eeema.android.domain.model.TransactionType
 import com.eeema.android.domain.model.Transactions
 import com.eeema.android.domain.usecases.GetTransactionsUseCase
@@ -11,6 +13,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.text.NumberFormat
+import java.util.Currency
+import java.util.Locale
+import kotlin.math.roundToLong
 import kotlin.time.Duration.Companion.seconds
 
 class HomeViewModel(
@@ -42,7 +48,7 @@ class HomeViewModel(
                     _state.update {
                         it.copy(
                             isLoading = false,
-                            summary = SummaryUiState(percentage = 0f, spent = 0f, remaining = 0f),
+                            summary = SummaryUiState(percentage = 0f, spent = "", remaining = ""),
                             transactions = TransactionsUiState(emptyList()),
                         )
                     }
@@ -58,11 +64,16 @@ class HomeViewModel(
     }
 
     private fun mapToSummary(transactions: Result<Transactions>): SummaryUiState {
-        val transactions = transactions.getOrNull()
+        val result = transactions.getOrNull() ?: return SummaryUiState(
+            percentage = 0f,
+            spent = "",
+            remaining = ""
+        )
+        val currency = result.currency ?: DEFAULT_CURRENCY
         return SummaryUiState(
-            percentage = transactions?.spentPercentage ?: 0f,
-            spent = transactions?.spentAmount ?: 0f,
-            remaining = transactions?.remainingAmount ?: 0f,
+            percentage = result.spentPercentage,
+            spent = formatAmount(result.spentAmountMinor, currency),
+            remaining = formatAmount(result.remainingAmountMinor, currency),
         )
     }
 
@@ -71,10 +82,37 @@ class HomeViewModel(
             TransactionUiModel(
                 id = transaction.id,
                 description = transaction.description,
-                quantity = "${transaction.amount} ${transaction.currency}",
-                date = transaction.createdAt,
+                quantity = formatAmount(transaction.amount),
+                date = formatDate(transaction.date),
                 isIncome = transaction.type == TransactionType.INCOME,
             )
         } ?: emptyList(),
     )
+
+    private fun formatAmount(amount: MoneyAmount): String =
+        formatAmount(amount.valueMinor, amount.currency)
+
+    private fun formatAmount(valueMinor: Long, currencyCode: String): String {
+        val locale = Locale.getDefault()
+        val currency = runCatching { Currency.getInstance(currencyCode) }.getOrNull()
+        val format = NumberFormat.getCurrencyInstance(locale)
+        if (currency != null) {
+            format.currency = currency
+            format.minimumFractionDigits = currency.defaultFractionDigits.coerceAtLeast(0)
+            format.maximumFractionDigits = currency.defaultFractionDigits.coerceAtLeast(0)
+        }
+        val fractionDigits = currency?.defaultFractionDigits?.coerceAtLeast(0) ?: 2
+        val divisor = Math.pow(10.0, fractionDigits.toDouble())
+        val major = valueMinor.toDouble() / divisor
+        // Round to avoid binary floating artifacts when dividing.
+        val scaled = (major * divisor).roundToLong() / divisor
+        return format.format(scaled)
+    }
+
+    private fun formatDate(date: TransactionDate): String =
+        String.format(Locale.getDefault(), "%d/%d/%04d", date.day, date.month, date.year)
+
+    private companion object {
+        const val DEFAULT_CURRENCY = "EUR"
+    }
 }

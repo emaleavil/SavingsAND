@@ -29,9 +29,10 @@ instructions. Those go to `docs/architecture/` or next to the code as KDoc.
 
 ## Index
 
-| ID                                              | Title                           | Status   | Date       |
-|-------------------------------------------------|---------------------------------|----------|------------|
-| [0001](0001-session-scoped-viewmodel-stores.md) | Session-scoped ViewModel stores | Accepted | 2026-12-10 |
+| ID                                              | Title                                                  | Status   | Date       |
+|-------------------------------------------------|--------------------------------------------------------|----------|------------|
+| [0001](0001-session-scoped-viewmodel-stores.md) | Session-scoped ViewModel stores                        | Accepted | 2026-12-10 |
+| [0002](0002-transaction-data-model-rtdb.md)     | Transaction data model and Realtime Database structure | Accepted | 2026-12-12 |
 
 ## Template
 

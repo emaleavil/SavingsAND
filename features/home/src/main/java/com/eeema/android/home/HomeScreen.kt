@@ -164,29 +164,29 @@ private fun Preview() {
                 currentTab = Tab.TRANSACTIONS,
                 summary = SummaryUiState(
                     percentage = 30f,
-                    spent = 700f,
-                    remaining = 1000f,
+                    spent = "700,00 €",
+                    remaining = "1.000,00 €",
                 ),
                 transactions = TransactionsUiState(
                     listOf(
                         TransactionUiModel(
                             id = "123L",
                             description = "Salario",
-                            quantity = "2500$",
+                            quantity = "2.500,00 €",
                             date = "7/10/2026",
                             isIncome = true,
                         ),
                         TransactionUiModel(
                             id = "124L",
                             description = "Compra Mercadona",
-                            quantity = "123$",
+                            quantity = "123,00 €",
                             date = "18/10/2026",
                             isIncome = false,
                         ),
                         TransactionUiModel(
                             id = "125L",
                             description = "Gasolina",
-                            quantity = "53$",
+                            quantity = "53,00 €",
                             date = "13/10/2026",
                             isIncome = false,
                         ),

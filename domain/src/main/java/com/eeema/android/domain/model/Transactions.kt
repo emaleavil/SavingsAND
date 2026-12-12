@@ -2,6 +2,8 @@ package com.eeema.android.domain.model
 
 import kotlin.math.max
 
+private const val PERCENTAGE_FACTOR = 100.0
+
 data class Transactions(val entries: List<Transaction>) {
 
     private val transactionsByType: Map<TransactionType, List<Transaction>>
@@ -13,14 +15,25 @@ data class Transactions(val entries: List<Transaction>) {
     val expenses: List<Transaction>
         get() = transactionsByType[TransactionType.EXPENSE].orEmpty()
 
+    val currency: String?
+        get() = entries.firstOrNull()?.amount?.currency
+
     val spentPercentage: Float
-        get() = max(0f, ((expenses.getAmount() * 100) / incomes.getAmount()))
+        get() {
+            val incomeTotal = incomes.totalMinor()
+            if (incomeTotal <= 0L) return 0f
+            val spent = expenses.totalMinor()
+            return max(
+                0f,
+                (spent.toDouble() * PERCENTAGE_FACTOR / incomeTotal.toDouble()).toFloat()
+            )
+        }
 
-    val remainingAmount: Float
-        get() = max(0f, incomes.getAmount() - expenses.getAmount())
+    val remainingAmountMinor: Long
+        get() = max(0L, incomes.totalMinor() - expenses.totalMinor())
 
-    val spentAmount: Float
-        get() = max(0f, expenses.getAmount())
+    val spentAmountMinor: Long
+        get() = max(0L, expenses.totalMinor())
 
-    private fun List<Transaction>?.getAmount(): Float = this?.map { it.amount }?.reduce { acc, amount -> acc + amount } ?: 0f
+    private fun List<Transaction>.totalMinor(): Long = sumOf { it.amount.valueMinor }
 }

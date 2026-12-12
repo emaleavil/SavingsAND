@@ -34,14 +34,14 @@ internal fun SummaryView(
                     .fillMaxWidth()
                     .weight(1f),
                 title = "Spent",
-                description = "${state.spent}$",
+                description = state.spent,
             )
             InfoCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
                 title = "Remaining",
-                description = "${state.remaining}$",
+                description = state.remaining,
                 backgroundColor = MaterialTheme.colorScheme.secondary,
             )
         }
@@ -53,7 +53,7 @@ internal fun SummaryView(
 private fun Preview() {
     SavingsTheme {
         SummaryView(
-            state = SummaryUiState(percentage = 34f, spent = 800f, remaining = 1000f),
+            state = SummaryUiState(percentage = 34f, spent = "800,00 €", remaining = "1.000,00 €"),
             modifier = Modifier.fillMaxSize(),
         )
     }

@@ -1,77 +1,71 @@
 package com.eeema.android.domain.usecases
 
+import com.eeema.android.domain.model.MoneyAmount
 import com.eeema.android.domain.model.Transaction
+import com.eeema.android.domain.model.TransactionDate
 import com.eeema.android.domain.model.TransactionType
 import com.eeema.android.domain.model.Transactions
 
 class GetTransactionsUseCase {
 
+    @Suppress("LongMethod")
     suspend operator fun invoke(): Result<Transactions> = Result.success(
         Transactions(
             entries = listOf(
                 Transaction(
                     id = "txn-001",
-                    amount = 2500f,
-                    createdAt = "2026-10-01T00:00:00Z",
                     description = "Salario",
-                    currency = "EUR",
+                    date = TransactionDate(day = 1, month = 10, year = 2026),
+                    amount = MoneyAmount(valueMinor = 250000, currency = "EUR"),
                     type = TransactionType.INCOME,
                 ),
                 Transaction(
                     id = "txn-002",
-                    amount = 48.75f,
-                    createdAt = "2026-10-03T00:00:00Z",
                     description = "Compra en Mercadona",
-                    currency = "EUR",
+                    date = TransactionDate(day = 3, month = 10, year = 2026),
+                    amount = MoneyAmount(valueMinor = 4875, currency = "EUR"),
                 ),
                 Transaction(
                     id = "txn-003",
-                    amount = 52f,
-                    createdAt = "2026-10-05T00:00:00Z",
                     description = "Gasolina",
-                    currency = "EUR",
+                    date = TransactionDate(day = 5, month = 10, year = 2026),
+                    amount = MoneyAmount(valueMinor = 5200, currency = "EUR"),
                 ),
                 Transaction(
                     id = "txn-004",
-                    amount = 12.99f,
-                    createdAt = "2026-10-08T00:00:00Z",
                     description = "Suscripción de música",
-                    currency = "EUR",
+                    date = TransactionDate(day = 8, month = 10, year = 2026),
+                    amount = MoneyAmount(valueMinor = 1299, currency = "EUR"),
                 ),
                 Transaction(
                     id = "txn-005",
-                    amount = 850f,
-                    createdAt = "2026-10-10T00:00:00Z",
                     description = "Alquiler",
-                    currency = "EUR",
+                    date = TransactionDate(day = 10, month = 10, year = 2026),
+                    amount = MoneyAmount(valueMinor = 85000, currency = "EUR"),
                 ),
                 Transaction(
                     id = "txn-006",
-                    amount = 35.4f,
-                    createdAt = "2026-10-12T00:00:00Z",
                     description = "Cena",
-                    currency = "EUR",
+                    date = TransactionDate(day = 12, month = 10, year = 2026),
+                    amount = MoneyAmount(valueMinor = 3540, currency = "EUR"),
                 ),
                 Transaction(
                     id = "txn-007",
-                    amount = 15.99f,
-                    createdAt = "2026-10-18T00:00:00Z",
                     description = "Suscripción Netflix",
-                    currency = "EUR",
+                    date = TransactionDate(day = 18, month = 10, year = 2026),
+                    amount = MoneyAmount(valueMinor = 1599, currency = "EUR"),
                 ),
                 Transaction(
                     id = "txn-008",
-                    amount = 254.59f,
-                    createdAt = "2026-10-20T00:00:00Z",
                     description = "Arreglo coche",
-                    currency = "EUR",
+                    date = TransactionDate(day = 20, month = 10, year = 2026),
+                    amount = MoneyAmount(valueMinor = 25459, currency = "EUR"),
                 ),
                 Transaction(
                     id = "txn-009",
-                    amount = 151.4f,
-                    createdAt = "2026-10-22T00:00:00Z",
                     description = "Compra de Ropa",
-                    currency = "EUR",
+                    date = TransactionDate(day = 22, month = 10, year = 2026),
+                    amount = MoneyAmount(valueMinor = 15140, currency = "EUR"),
                 ),
             ),
         ),
