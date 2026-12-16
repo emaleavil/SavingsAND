@@ -11,6 +11,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":domain"))
     api(project(":features:add-api"))
     api(project(":ui:components"))
     api(project(":ui:theme"))

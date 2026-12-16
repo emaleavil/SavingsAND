@@ -1,0 +1,23 @@
+<resources>
+    <string name="add_entry_title">Add Entry</string>
+    <string name="add_entry_close">Close</string>
+    <string name="add_entry_type_expense">Expense</string>
+    <string name="add_entry_type_income">Income</string>
+    <string name="add_entry_description_label">Description</string>
+    <string name="add_entry_description_hint">Add your description</string>
+    <string name="add_entry_description_error_empty">Description is required</string>
+    <string name="add_entry_description_error_too_long">Description must be 100 characters or less</string>
+    <string name="add_entry_amount_label">Amount</string>
+    <string name="add_entry_amount_error_required">Amount is required</string>
+    <string name="add_entry_amount_error_invalid">Enter a valid amount greater than zero</string>
+    <string name="add_entry_date_label">Date</string>
+    <string name="add_entry_date_placeholder">Select a date</string>
+    <string name="add_entry_date_error_required">Date is required</string>
+    <string name="add_entry_save">Save</string>
+    <string name="add_entry_error_unauthenticated">You need to sign in to save an entry</string>
+    <string name="add_entry_error_network">Could not save the entry. Check your connection and try again</string>
+    <string name="add_entry_error_permission_denied">You do not have permission to save this entry</string>
+    <string name="add_entry_error_unknown">Something went wrong. Please try again</string>
+    <string name="add_entry_date_confirm">OK</string>
+    <string name="add_entry_date_cancel">Cancel</string>
+</resources>
