@@ -49,7 +49,8 @@ start clean on every login has to be tied to the session, not to the user.
 
 ### Where the boundary is enforced today
 
-Entry ViewModel stores are owned by `SessionScopesViewModel` and handed to `NavigationRoot`. The
+Entry ViewModel stores are owned by the Activity's `SessionViewModel` (through `SessionStores`) and
+handed to `NavigationRoot`. The
 store is cleared when its graph leaves composition and the session it belonged to is no longer the
 current one ([ADR 0001](../adr/0001-session-scoped-viewmodel-stores.md)). Everything below that
 boundary (`data/`, `domain/`) has to enforce the same rule itself, using the patterns and checklist
@@ -193,7 +194,7 @@ Three scenarios, in this order. The first one is the one that fails when someone
    again → A may read its own persisted data (and revalidates).
 
 For a repository, scenario 1 and 2 are unit tests with a fake `AuthenticationRepository` whose
-`currentUser` flow can be changed (see `StartupViewModelTest` for the fake). For the navigation
+`currentUser` flow can be changed (see `SessionViewModelTest` for the fake). For the navigation
 layer, scenario 1 is an instrumented test because it depends on `NavDisplay`.
 
 ## Persisted data on disk
@@ -229,6 +230,8 @@ bug in a layer where the ViewModel scoping cannot help.
 
 - [ADR 0001 - Session-scoped ViewModel stores](../adr/0001-session-scoped-viewmodel-stores.md)
 - [
-  `SessionScopesViewModel`](../../app/src/main/java/com/eeema/android/savings/session/SessionScopesViewModel.kt)
+  `SessionViewModel`](../../app/src/main/java/com/eeema/android/savings/session/SessionViewModel.kt)
+- [
+  `SessionStores`](../../app/src/main/java/com/eeema/android/savings/session/SessionStores.kt)
 - [
   `NavigationRoot`](../../ui/components/src/main/java/com/eeema/android/components/navigation/NavigationRoot.kt)

@@ -32,9 +32,8 @@ import com.eeema.android.home.navigation.homeEntries
 import com.eeema.android.login.api.SignIn
 import com.eeema.android.login.navigation.addLoginSubclasses
 import com.eeema.android.login.navigation.loginEntries
-import com.eeema.android.savings.session.SessionScopesViewModel
+import com.eeema.android.savings.session.SessionViewModel
 import com.eeema.android.savings.startup.StartupState
-import com.eeema.android.savings.startup.StartupViewModel
 import com.eeema.android.settings.navigation.addSettingsSubclasses
 import com.eeema.android.settings.navigation.settingsEntries
 import com.eeema.android.theme.SavingsTheme
@@ -44,19 +43,18 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class MainActivity : ComponentActivity() {
 
-    private val startupViewModel: StartupViewModel by viewModel()
-    private val sessionScopes: SessionScopesViewModel by viewModel()
+    private val sessionViewModel: SessionViewModel by viewModel()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         splashScreen.setKeepOnScreenCondition {
-            startupViewModel.state.value is StartupState.Loading
+            sessionViewModel.state.value is StartupState.Loading
         }
         setContent {
             SavingsTheme {
-                val state by startupViewModel.state.collectAsStateWithLifecycle()
+                val state by sessionViewModel.state.collectAsStateWithLifecycle()
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background,
@@ -90,7 +88,7 @@ class MainActivity : ComponentActivity() {
             },
             label = "sessionTransition",
         ) { target ->
-            val sessionOwner = sessionScopes.ownerFor(target)
+            val sessionOwner = sessionViewModel.ownerFor(target)
             if (sessionOwner != null) {
                 ClearSessionStoreOnDispose(
                     viewModelStoreOwner = sessionOwner,
@@ -113,9 +111,7 @@ class MainActivity : ComponentActivity() {
             onDispose {
                 // The session is over once the app has moved on from it. Rotation keeps the same
                 // state, so the store and its ViewModels survive a configuration change.
-                if (startupViewModel.state.value != sessionState) {
-                    viewModelStoreOwner.viewModelStore.clear()
-                }
+                sessionViewModel.onSessionGraphDisposed(sessionState)
             }
         }
     }
@@ -156,6 +152,6 @@ private fun StartupState.toStartRoute(): NavKey = when (this) {
 
     StartupState.Unauthenticated -> SignIn
 
-    // Loading never composes a navigation graph; see SessionScopesViewModel.ownerFor.
+    // Loading never composes a navigation graph; see SessionViewModel.ownerFor.
     StartupState.Loading -> error("Loading has no navigation graph")
 }

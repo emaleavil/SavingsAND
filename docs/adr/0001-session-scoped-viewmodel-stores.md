@@ -1,11 +1,11 @@
 # 0001 - Session-scoped ViewModel stores
 
-- **Status**: Accepted
+- **Status**: Accepted (amended by [0002](0002-single-activity-viewmodel.md))
 - **Date**: 2026-12-10
 
 ## Context
 
-Authentication state is reactive: `StartupViewModel` observes the session continuously and
+Authentication state is reactive: `SessionViewModel` observes the session continuously and
 `MainActivity` swaps the navigation graph with `AnimatedContent` when the session changes. There is
 no manual authentication navigation anymore.
 
@@ -37,17 +37,18 @@ Requirements the solution must satisfy:
 
 ## Decision
 
-1. **One `ViewModelStore` per session graph**, owned by `SessionScopesViewModel`, an Activity-scoped
-   ViewModel so it survives configuration changes. It exposes `ownerFor(state)` and always returns
-   the same instance for the same state, which is what
+1. **One `ViewModelStore` per session graph**, held by `SessionStores` inside the Activity's single
+   `SessionViewModel`, so it survives configuration changes. `SessionViewModel` exposes
+   `ownerFor(state)` and always returns the same owner instance for the same state, which is what
    `rememberViewModelStoreNavEntryDecorator` requires (it keys its `remember` on the owner).
    `Loading` has no graph and therefore no owner.
 2. **`NavigationRoot` receives the `ViewModelStoreOwner`** and forwards it to
    `rememberViewModelStoreNavEntryDecorator(viewModelStoreOwner = ...)`. The ambient
    `LocalViewModelStoreOwner` is left untouched, so only the origin of entry stores changes.
 3. **The store is cleared when its graph leaves composition, unless it is still the current
-   session.** `MainActivity` checks `startupViewModel.state.value != sessionState` on dispose
-   instead of relying on `isChangingConfigurations`:
+   session.** `MainActivity` calls `sessionViewModel.onSessionGraphDisposed(sessionState)` on
+   dispose; the ViewModel checks `state.value != sessionState` instead of relying on
+   `isChangingConfigurations`:
     - Logout: by the time the outgoing graph is disposed, the state is already
       `Unauthenticated` → the authenticated store is cleared.
     - Login: the login store is cleared the same way, cancelling `LoginViewModel`.
@@ -58,8 +59,8 @@ Requirements the solution must satisfy:
    memory or on disk. In-memory state dies with the session store; persisted data must be keyed by
    user. See [the architecture guide](../architecture/session-scoped-state.md).
 
-The two stores are also cleared in `onCleared()` so that finishing the Activity releases the entry
-ViewModels instead of leaking them.
+The two stores are also cleared in `SessionViewModel.onCleared()` so that finishing the Activity
+releases the entry ViewModels instead of leaking them.
 
 ## Session identity
 
@@ -103,9 +104,9 @@ ViewModels. See the review triggers below.
 - Entry ViewModels no longer survive a logout. That is the intent, but it is an implicit contract
   change: code that relied on state surviving a session break will now see a fresh instance.
 - At most two stores are alive at a time, and `onCleared()` must keep clearing both.
-- Nav-level behaviour cannot be covered by unit tests; `SessionScopesViewModel` is unit tested and
-  the graph swap requires an instrumented test.
-- The dispose callback reads `StartupViewModel.state`, introducing a small ordering assumption: the
+- Nav-level behaviour cannot be covered by unit tests; `SessionViewModel` and `SessionStores` are
+  unit tested and the graph swap requires an instrumented test.
+- The dispose callback reads `SessionViewModel.state`, introducing a small ordering assumption: the
   session state must be updated before the outgoing graph is disposed. `AnimatedContent` guarantees
   this because the target state is the one that started the transition.
 
@@ -123,7 +124,8 @@ ViewModels. See the review triggers below.
 
 ## References
 
-- `app/src/main/java/com/eeema/android/savings/session/SessionScopesViewModel.kt`
+- `app/src/main/java/com/eeema/android/savings/session/SessionViewModel.kt`
+- `app/src/main/java/com/eeema/android/savings/session/SessionStores.kt`
 - `app/src/main/java/com/eeema/android/savings/MainActivity.kt`
 - `ui/components/src/main/java/com/eeema/android/components/navigation/NavigationRoot.kt`
 - `features/home/src/main/java/com/eeema/android/home/HomeViewModel.kt`
